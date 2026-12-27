@@ -16,6 +16,7 @@ int main(){
   fprintf(stdout, "=====Curser Line Is At End=====\n");
   //test 1 get user movement input eg (k= up j=down); would only print that line;
   int currentLinePointer= totalLines;
+  int horizontalLineCaracterPointer=0;
   //
   char inputKey='\0'; 
   while(1){
@@ -89,6 +90,59 @@ int main(){
       fprintf(stdout, "%s \n", fullLineBuffer);
     };
    };
+   if(inputKey == 'l'){
+     horizontalLineCaracterPointer++;
+     char fullLineBuffer[200]={'\0'};
+     int fullLineBufferArrIndex=0;
+     int fileCount=0;
+     int downlinePointer=0;
+     while((demoFileText[fileCount]) != '\0'){
+       if(downlinePointer > currentLinePointer) break;
+       if(downlinePointer == currentLinePointer){
+         fullLineBuffer[fullLineBufferArrIndex]= demoFileText[fileCount];
+         fullLineBufferArrIndex++;
+       };
+       if(demoFileText[fileCount] == '\n') downlinePointer++;
+       fileCount++;
+     };
+     int caracterCount=0;
+     char curserCaracter='\0';
+     while((fullLineBuffer[caracterCount]) != '\0'){
+       if(caracterCount == horizontalLineCaracterPointer) break;
+       caracterCount++;
+     };
+     horizontalLineCaracterPointer= caracterCount;
+     curserCaracter= fullLineBuffer[caracterCount];
+     fprintf(stdout, "horizontal right line pointer points to caracter at index -> %d \n", horizontalLineCaracterPointer);
+     fprintf(stdout, "%c \n", curserCaracter);
+   };
+   //
+   if(inputKey == 'h'){
+     if((horizontalLineCaracterPointer - 1) >=0) horizontalLineCaracterPointer--;
+     char fullLineBuffer[200]={'\0'};
+     int fullLineBufferArrIndex=0;
+     int fileCount=0;
+     int downlinePointer=0;
+     while((demoFileText[fileCount]) != '\0'){
+       if(downlinePointer > currentLinePointer) break;
+       if(downlinePointer == currentLinePointer){
+         fullLineBuffer[fullLineBufferArrIndex]= demoFileText[fileCount];
+         fullLineBufferArrIndex++;
+       };
+       if(demoFileText[fileCount] == '\n') downlinePointer++;
+       fileCount++;
+     };
+     int caracterCount=0;
+     char curserCaracter='\0';
+     while((fullLineBuffer[caracterCount]) != '\0'){
+       if(caracterCount == horizontalLineCaracterPointer) break;
+       caracterCount++;
+     };
+     horizontalLineCaracterPointer= caracterCount;
+     curserCaracter= fullLineBuffer[caracterCount];
+     fprintf(stdout, "horizontal left line pointer points to caracter at index -> %d \n", horizontalLineCaracterPointer);
+     fprintf(stdout, "%c \n", curserCaracter);
+   }
   };
   return 0;
 };
