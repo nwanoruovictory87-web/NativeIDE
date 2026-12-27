@@ -53,6 +53,42 @@ int main(){
       fprintf(stdout, "%s \n", fullLineBuffer);
      }
    };
+   if(inputKey == 'j'){
+     char fullLineBuffer[200]={'\0'};     
+     int  fullLineBufferArrIndex=0;
+     int fileCount=0;
+     int downlinePointer=0;
+     if((currentLinePointer + 1) <= totalLines){
+       while((demoFileText[fileCount]) != '\0'){
+         if(downlinePointer == (currentLinePointer + 1 )){
+            if(demoFileText[fileCount] != '\n'){
+             fullLineBuffer[fullLineBufferArrIndex]= demoFileText[fileCount];
+             fullLineBufferArrIndex++;
+            };
+          };
+          if(demoFileText[fileCount] == '\n') downlinePointer++;
+          fileCount++;
+       };
+       currentLinePointer = currentLinePointer + 1;
+       fprintf(stdout, "line pointer points to line -> %d \n", currentLinePointer);
+       fprintf(stdout, "%s \n", fullLineBuffer);
+    }else{
+      char fullLineBuffer[200]={'\0'};    
+      int fullLineBufferArrIndex=0;
+      int fileCount=0;
+      int downlinePointer=0;
+      while((demoFileText[fileCount]) != '\0'){
+        if(downlinePointer == currentLinePointer){
+          fullLineBuffer[fullLineBufferArrIndex]= demoFileText[fileCount];
+          fullLineBufferArrIndex++;
+        }; 
+        if(demoFileText[fileCount] == '\n') downlinePointer++;
+        fileCount++;
+      };
+      fprintf(stdout, "line pointer points to line -> %d \n", currentLinePointer);
+      fprintf(stdout, "%s \n", fullLineBuffer);
+    };
+   };
   };
   return 0;
 };
