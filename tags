@@ -36,5 +36,12 @@
 !_TAG_ROLE_DESCRIPTION!C!header	system	/system header/
 !_TAG_ROLE_DESCRIPTION!C!macro	undef	/undefined/
 !_TAG_ROLE_DESCRIPTION!C!struct	foreigndecl	/declared in foreign languages/
-demoFileText	script.c	/^char demoFileText[]="0 this is a text file that simulates how a real file work \\n1 How are you /;"	v	typeref:typename:char[]
+demoFileText	script.c	/^char *demoFileText="0 this is a text file that simulates how a real file work \\n1 How are you d/;"	v	typeref:typename:char *
+linePointer_x	script.c	/^  int linePointer_x;$/;"	m	struct:linePointers	typeref:typename:int	file:
+linePointer_y	script.c	/^  int linePointer_y;$/;"	m	struct:linePointers	typeref:typename:int	file:
+linePointers	script.c	/^struct linePointers{$/;"	s	file:
 main	script.c	/^int main(){$/;"	f	typeref:typename:int
+moveDownOneLineInFile	script.c	/^void moveDownOneLineInFile(char *file, int *linePointer_y, int *linePointer_x, int totalLines){$/;"	f	typeref:typename:void
+moveLeftOnLineY	script.c	/^void moveLeftOnLineY(char *file, int *linePointer_y, int *linePointer_x){$/;"	f	typeref:typename:void
+moveRightOnLineY	script.c	/^void moveRightOnLineY(char *file, int *linePointer_y, int *linePointer_x){$/;"	f	typeref:typename:void
+moveUpOneLineInFile	script.c	/^void moveUpOneLineInFile(char *file, int *linePointer_y, int *linePointer_x){$/;"	f	typeref:typename:void

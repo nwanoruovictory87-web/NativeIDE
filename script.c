@@ -1,10 +1,152 @@
 #include <stdio.h>
 
-char demoFileText[]="0 this is a text file that simulates how a real file work \n1 How are you doing today\n2 Its a lovely weather we are having \n3 I just love to learn new things";
-
+char *demoFileText="0 this is a text file that simulates how a real file work \n1 How are you doing today\n2 Its a lovely weather we are having \n3 I just love to learn new things";
+//
+struct linePointers{
+  int linePointer_y;
+  int linePointer_x;
+};
+//move between file lines
+void moveUpOneLineInFile(char *file, int *linePointer_y, int *linePointer_x){
+  int downlinePointer=0; 
+  int fileCount=0;
+  char fullLineBuffer[200]={'\0'};
+  int  fullLineBufferArrIndex=0;
+  if((*linePointer_y - 1) >= 0){
+      while(((file[fileCount])) != '\0'){
+        if(downlinePointer == (*linePointer_y) - 1){
+         if((file[fileCount]) != '\n'){
+           fullLineBuffer[fullLineBufferArrIndex]= (file[fileCount]);
+           fullLineBufferArrIndex++;
+         };
+      };
+      if((file[fileCount]) == '\n') downlinePointer++;
+      fileCount++;
+      };
+      (*linePointer_y) = (*linePointer_y) - 1;
+   }else{
+     while(((file[fileCount])) != '\0'){
+       if((file[fileCount]) == '\n') break;
+       fullLineBuffer[fullLineBufferArrIndex] = demoFileText[fileCount];
+       fullLineBufferArrIndex++;
+       fileCount++;
+     };
+   }
+   int caracterCount=0;
+   char curserCaracter='\0';
+   while((fullLineBuffer[caracterCount]) != '\0'){
+   if(caracterCount == (*linePointer_x)) break;
+     caracterCount++;
+   };
+   (*linePointer_x)= caracterCount;
+   curserCaracter= fullLineBuffer[caracterCount];
+   fprintf(stdout, "%d,%d \n", (*linePointer_y), (*linePointer_x));
+   fprintf(stdout, "%s : %c \n", (fullLineBuffer), curserCaracter);
+  //return (fullLineBuffer);
+};
+//
+void moveDownOneLineInFile(char *file, int *linePointer_y, int *linePointer_x, int totalLines){
+  int downlinePointer=0;
+  int fileCount=0;
+  char fullLineBuffer[200]={'\0'};
+  int  fullLineBufferArrIndex=0;
+  if((*linePointer_y + 1) <= totalLines){
+      while(((file[fileCount])) != '\0'){
+        if(downlinePointer == (*linePointer_y) + 1){
+         if((file[fileCount]) != '\n'){
+           fullLineBuffer[fullLineBufferArrIndex]= (file[fileCount]);
+           fullLineBufferArrIndex++;
+         };
+      };
+      if((file[fileCount]) == '\n') downlinePointer++;
+      fileCount++;
+      };
+      (*linePointer_y) = (*linePointer_y) + 1;
+   }else{
+     while(((file[fileCount])) != '\0'){
+       if((file[fileCount]) == '\n') break;
+       fullLineBuffer[fullLineBufferArrIndex] = demoFileText[fileCount];
+       fullLineBufferArrIndex++;
+       fileCount++;
+     };
+   }
+   int caracterCount=0;
+   char curserCaracter='\0';
+   while((fullLineBuffer[caracterCount]) != '\0'){
+   if(caracterCount == (*linePointer_x)) break;
+     caracterCount++;
+   };
+   (*linePointer_x)= caracterCount;
+   curserCaracter= fullLineBuffer[caracterCount];
+   fprintf(stdout, "%d,%d \n", (*linePointer_y), (*linePointer_x));
+   fprintf(stdout, "%s : %c \n", (fullLineBuffer), curserCaracter);
+  //return (fullLineBuffer);
+};
+//
+void moveLeftOnLineY(char *file, int *linePointer_y, int *linePointer_x){
+   if(((*linePointer_x) - 1) >=0) (*linePointer_x)--;
+     char fullLineBuffer[200]={'\0'};
+     int fullLineBufferArrIndex=0;
+     int fileCount=0;
+     int downlinePointer=0;
+     while((file[fileCount]) != '\0'){
+       if(downlinePointer > (*linePointer_y)) break;
+       if(downlinePointer == (*linePointer_y)){
+         fullLineBuffer[fullLineBufferArrIndex]= (file[fileCount]);
+         fullLineBufferArrIndex++;
+       };
+       if((file[fileCount]) == '\n') downlinePointer++;
+       fileCount++;
+     };
+     int caracterCount=0;
+     char curserCaracter='\0';
+     while((fullLineBuffer[caracterCount]) != '\0'){
+       if(caracterCount == (*linePointer_x)) break;
+       caracterCount++;
+     };
+     (*linePointer_x)= caracterCount;
+     curserCaracter= fullLineBuffer[caracterCount];
+     fprintf(stdout, "%d,%d \n", (*linePointer_y), (*linePointer_x));
+     fprintf(stdout, "%s : %c \n", (fullLineBuffer), curserCaracter);
+};
+//
+void moveRightOnLineY(char *file, int *linePointer_y, int *linePointer_x){
+     (*linePointer_x) = (*linePointer_x) + 1;
+     char fullLineBuffer[200]={'\0'};
+     int fullLineBufferArrIndex=0;
+     int fileCount=0;
+     int downlinePointer=0;
+     while((file[fileCount]) != '\0'){
+       if(downlinePointer > (*linePointer_y)) break;
+       if(downlinePointer == (*linePointer_y)){
+         fullLineBuffer[fullLineBufferArrIndex]= (file[fileCount]);
+         fullLineBufferArrIndex++;
+       };
+       if((file[fileCount]) == '\n') downlinePointer++;
+       fileCount++;
+     };
+     int caracterCount=0;
+     char curserCaracter='\0';
+     while((fullLineBuffer[caracterCount]) != '\0'){
+       if(caracterCount == (*linePointer_x)) break;
+       caracterCount++;
+       if((fullLineBuffer[caracterCount]) == '\0'){
+        caracterCount--;
+        break;
+       };
+     };
+     (*linePointer_x)= caracterCount;
+     curserCaracter= fullLineBuffer[caracterCount];
+     fprintf(stdout, "%d,%d \n", (*linePointer_y), (*linePointer_x));
+     fprintf(stdout, "%s : %c \n", (fullLineBuffer), curserCaracter);
+};
 int main(){
   int lineCounts=0;
   int totalLines=0;
+  struct linePointers linePointerVector;
+  linePointerVector.linePointer_y=0;
+  linePointerVector.linePointer_x=0;
+  //
   while((demoFileText[lineCounts]) != '\0'){
    if(demoFileText[lineCounts] == '\n') totalLines++; 
    //fprintf(stdout, "%c \n", demoFileText[lineCounts]);
@@ -22,126 +164,17 @@ int main(){
   while(1){
    scanf(" %c", &inputKey);  
    if(inputKey == 'k'){
-     if((currentLinePointer - 1) >= 0){
-       int downlinePointer=0;
-       int fileCount=0;
-       char fullLineBuffer[200]={'\0'};
-       int  fullLineBufferArrIndex=0;
-       while((demoFileText[fileCount]) != '\0'){
-         if(downlinePointer == (currentLinePointer - 1)){
-          if(demoFileText[fileCount] != '\n'){
-            fullLineBuffer[fullLineBufferArrIndex]= demoFileText[fileCount];
-            fullLineBufferArrIndex++;
-          };
-        };
-        if(demoFileText[fileCount] == '\n') downlinePointer++;
-        fileCount++;
-       };
-       currentLinePointer = currentLinePointer - 1;
-       fprintf(stdout, "line pointer points to line -> %d \n", currentLinePointer);
-       fprintf(stdout, "%s \n", fullLineBuffer);
-     }else{
-      char fullLineBuffer[200]={'\0'};
-      int  fullLineBufferArrIndex=0;
-      int fileCount=0;
-      while((demoFileText[fileCount]) != '\0'){
-        if(demoFileText[fileCount] == '\n') break;
-        fullLineBuffer[fullLineBufferArrIndex] = demoFileText[fileCount];
-        fullLineBufferArrIndex++;
-        fileCount++;
-      };
-      fprintf(stdout, "line pointer points to line -> %d \n", currentLinePointer);
-      fprintf(stdout, "%s \n", fullLineBuffer);
-     }
+     moveUpOneLineInFile(demoFileText, &linePointerVector.linePointer_y, &linePointerVector.linePointer_x);
    };
    if(inputKey == 'j'){
-     char fullLineBuffer[200]={'\0'};     
-     int  fullLineBufferArrIndex=0;
-     int fileCount=0;
-     int downlinePointer=0;
-     if((currentLinePointer + 1) <= totalLines){
-       while((demoFileText[fileCount]) != '\0'){
-         if(downlinePointer == (currentLinePointer + 1 )){
-            if(demoFileText[fileCount] != '\n'){
-             fullLineBuffer[fullLineBufferArrIndex]= demoFileText[fileCount];
-             fullLineBufferArrIndex++;
-            };
-          };
-          if(demoFileText[fileCount] == '\n') downlinePointer++;
-          fileCount++;
-       };
-       currentLinePointer = currentLinePointer + 1;
-       fprintf(stdout, "line pointer points to line -> %d \n", currentLinePointer);
-       fprintf(stdout, "%s \n", fullLineBuffer);
-    }else{
-      char fullLineBuffer[200]={'\0'};    
-      int fullLineBufferArrIndex=0;
-      int fileCount=0;
-      int downlinePointer=0;
-      while((demoFileText[fileCount]) != '\0'){
-        if(downlinePointer == currentLinePointer){
-          fullLineBuffer[fullLineBufferArrIndex]= demoFileText[fileCount];
-          fullLineBufferArrIndex++;
-        }; 
-        if(demoFileText[fileCount] == '\n') downlinePointer++;
-        fileCount++;
-      };
-      fprintf(stdout, "line pointer points to line -> %d \n", currentLinePointer);
-      fprintf(stdout, "%s \n", fullLineBuffer);
-    };
+     moveDownOneLineInFile(demoFileText, &linePointerVector.linePointer_y, &linePointerVector.linePointer_x, totalLines);
    };
    if(inputKey == 'l'){
-     horizontalLineCaracterPointer++;
-     char fullLineBuffer[200]={'\0'};
-     int fullLineBufferArrIndex=0;
-     int fileCount=0;
-     int downlinePointer=0;
-     while((demoFileText[fileCount]) != '\0'){
-       if(downlinePointer > currentLinePointer) break;
-       if(downlinePointer == currentLinePointer){
-         fullLineBuffer[fullLineBufferArrIndex]= demoFileText[fileCount];
-         fullLineBufferArrIndex++;
-       };
-       if(demoFileText[fileCount] == '\n') downlinePointer++;
-       fileCount++;
-     };
-     int caracterCount=0;
-     char curserCaracter='\0';
-     while((fullLineBuffer[caracterCount]) != '\0'){
-       if(caracterCount == horizontalLineCaracterPointer) break;
-       caracterCount++;
-     };
-     horizontalLineCaracterPointer= caracterCount;
-     curserCaracter= fullLineBuffer[caracterCount];
-     fprintf(stdout, "horizontal right line pointer points to caracter at index -> %d \n", horizontalLineCaracterPointer);
-     fprintf(stdout, "%c \n", curserCaracter);
+     moveRightOnLineY(demoFileText, &linePointerVector.linePointer_y, &linePointerVector.linePointer_x);
    };
    //
    if(inputKey == 'h'){
-     if((horizontalLineCaracterPointer - 1) >=0) horizontalLineCaracterPointer--;
-     char fullLineBuffer[200]={'\0'};
-     int fullLineBufferArrIndex=0;
-     int fileCount=0;
-     int downlinePointer=0;
-     while((demoFileText[fileCount]) != '\0'){
-       if(downlinePointer > currentLinePointer) break;
-       if(downlinePointer == currentLinePointer){
-         fullLineBuffer[fullLineBufferArrIndex]= demoFileText[fileCount];
-         fullLineBufferArrIndex++;
-       };
-       if(demoFileText[fileCount] == '\n') downlinePointer++;
-       fileCount++;
-     };
-     int caracterCount=0;
-     char curserCaracter='\0';
-     while((fullLineBuffer[caracterCount]) != '\0'){
-       if(caracterCount == horizontalLineCaracterPointer) break;
-       caracterCount++;
-     };
-     horizontalLineCaracterPointer= caracterCount;
-     curserCaracter= fullLineBuffer[caracterCount];
-     fprintf(stdout, "horizontal left line pointer points to caracter at index -> %d \n", horizontalLineCaracterPointer);
-     fprintf(stdout, "%c \n", curserCaracter);
+     moveLeftOnLineY(demoFileText, &linePointerVector.linePointer_y, &linePointerVector.linePointer_x);
    }
   };
   return 0;
