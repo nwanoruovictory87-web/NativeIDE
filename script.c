@@ -1,6 +1,6 @@
 #include <stdio.h>
 
-char *demoFileText="0 this is a text file that simulates how a real file work \n1 How are you doing today\n2 Its a lovely weather we are having \n3 I just love to learn new things";
+char *demoFileText="A is for apple \nB is for ball\nC is for camaro \nD is for dog \nE is for egg \nF is for ferrary \nG is for God \nH is for honder \nI is ice \nJ is for jesus\nK is for king \nL is for lagos \nM is for musa \nN is for name\nO is for orange";
 //
 struct linePointers{
   int linePointer_y;
@@ -64,9 +64,11 @@ void moveDownOneLineInFile(char *file, int *linePointer_y, int *linePointer_x, i
       (*linePointer_y) = (*linePointer_y) + 1;
    }else{
      while(((file[fileCount])) != '\0'){
-       if((file[fileCount]) == '\n') break;
-       fullLineBuffer[fullLineBufferArrIndex] = demoFileText[fileCount];
-       fullLineBufferArrIndex++;
+       if(downlinePointer == (*linePointer_y)){
+        fullLineBuffer[fullLineBufferArrIndex] = (file[fileCount]);
+        fullLineBufferArrIndex++;
+       };
+       if((file[fileCount]) == '\n') downlinePointer++;
        fileCount++;
      };
    }
